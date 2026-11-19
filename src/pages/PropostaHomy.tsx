@@ -17,7 +17,7 @@ import homyLogo from "@/assets/homy/homy-logo.svg";
 const W = 1600;
 const H = 900;
 const P = 64;
-const TOTAL = 16;
+const TOTAL = 14;
 
 const usePrintMode = () => {
   const [print, setPrint] = useState(false);
@@ -137,7 +137,7 @@ const S02 = () => (
         {([
           [Layers, "O quê", "Fornecedores, licenças e a lista mestra da Qualidade em um lugar só, com aviso antes de vencer.", null],
           [Users, "Para quem", "Mais de 500 fornecedores — matéria-prima, embalagem, consumo e serviço — que acessam a MyTS sem custo. Até 15 usuários da equipe Homy.", null],
-          [Sparkles, "Investimento", "R$ 2.590,00/mês", "+ R$ 3.500,00 de implantação (pagamento único). Os módulos também podem ser contratados separadamente (slide 13)."],
+          [Sparkles, "Investimento", "MyTS Plus: R$ 1.320,00/mês · MyTS Pro: R$ 2.040,00/mês", "Implantação (pagamento único): R$ 2.640,00 no Plus ou R$ 4.080,00 no Pro. Os dois com 15 usuários."],
         ] as const).map(([Icon, label, main, sub]) => (
           <div key={label} className="flex items-center gap-5 rounded-lg border border-border bg-card px-6 py-4 shadow-card">
             <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent"><Icon size={24} /></span>
@@ -159,10 +159,10 @@ const S03 = () => (
     <Header n="—" label="Para a equipe da Homy" />
     <div className="mt-2 grid flex-1 grid-cols-[1fr_470px] items-center gap-14">
       <div>
-        <Title size={44}>Na indústria química, uma licença vencida não é só uma pendência. <span className="text-accent">É uma operação parada.</span></Title>
+        <Title size={44}>Na indústria química, uma licença vencida não é só uma pendência. <span className="text-accent">É um risco regulatório importante.</span></Title>
         <div className="mt-7 max-w-[860px] space-y-4 text-[20px] leading-[1.5] text-foreground/75">
-          <p>Hoje fornecedores, licenças e documentos internos dependem de planilha preenchida à mão. <b className="text-foreground">Com a reforma tributária, isso piora:</b> para garantir o crédito, a Homy vai precisar acompanhar também os fornecedores de consumo e de serviço.</p>
-          <p>Esta proposta organiza tudo em um lugar só. O fornecedor acessa a MyTS, vê o que está pendente e envia o que falta sem ninguém precisar cobrar. <b className="text-accent">A equipe da Homy só valida.</b></p>
+          <p>A MyTS se ajusta à rotina da Homy: <b className="text-foreground">fornecedores, documentos e licenças</b> organizados em um lugar só, com aviso antes de vencer.</p>
+          <p>O fornecedor acessa a MyTS, vê o que está pendente e envia o que falta sem ninguém precisar cobrar. <b className="text-accent">A equipe da Homy só valida</b> — e conta com o nosso suporte em cada etapa.</p>
           <p>Antes da formalização, podemos fazer uma conversa rápida para ajustar os detalhes técnicos.</p>
         </div>
       </div>
@@ -189,9 +189,9 @@ const S04 = () => (
   <Slide n={4} dark decor={<DarkEcho />}>
     <Header n="—" label="Sumário" dark />
     <div className="grid flex-1 grid-cols-[500px_1fr] items-center gap-16">
-      <Title dark size={62}>Uma proposta,<br /><span className="text-accent-glow">oito passos.</span></Title>
+      <Title dark size={62}>Uma proposta,<br /><span className="text-accent-glow">sete passos.</span></Title>
       <div className="grid gap-2.5">
-        {["O que entendemos da Homy", "O que muda com a MyTS", "Escopo desta proposta", "Como funciona no dia a dia", "O que vem em 2027", "Quem é a MyTS", "Investimento e implantação", "Condições gerais"].map((t, i) => (
+        {["O que entendemos da Homy", "O que muda com a MyTS", "Escopo desta proposta", "Como funciona no dia a dia", "Quem é a MyTS", "Investimento e implantação", "Condições gerais"].map((t, i) => (
           <div key={t} className="flex items-center gap-6 rounded-lg border border-primary-foreground/10 bg-primary-foreground/[0.06] px-6 py-3">
             <span className="w-12 font-display text-[26px] font-bold text-accent-glow">{String(i + 1).padStart(2, "0")}</span>
             <span className="text-[24px] font-semibold text-primary-foreground">{t}</span>
@@ -271,7 +271,7 @@ const S07 = () => (
         </div>
         <div className="rounded-lg bg-primary p-6">
           <Pill dark>Acessos</Pill>
-          <p className="mt-4 flex gap-2 text-[18px] text-primary-foreground"><CheckCircle2 size={20} className="shrink-0 text-accent-glow" />15 usuários da equipe Homy, sendo 1 incluso</p>
+          <p className="mt-4 flex gap-2 text-[18px] text-primary-foreground"><CheckCircle2 size={20} className="shrink-0 text-accent-glow" />15 usuários da equipe Homy</p>
           <p className="mt-2 flex gap-2 text-[18px] text-primary-foreground"><CheckCircle2 size={20} className="shrink-0 text-accent-glow" />Acesso gratuito para todos os fornecedores</p>
         </div>
       </div>
@@ -352,28 +352,9 @@ const S09 = () => (
   </Slide>
 );
 
-const S10 = () => (
-  <Slide n={10} dark decor={<DarkEcho />}>
-    <Header n="05" label="O que vem em 2027" dark />
-    <Title dark size={52}>A partir de março, <span className="text-accent-glow">menos trabalho manual.</span></Title>
-    <div className="flex flex-1 flex-col justify-center gap-8">
-      <div className="grid grid-cols-3 gap-6">
-        {([[Bot, "Validação por IA", "A IA confere o documento enviado pelo fornecedor. Vocês decidem se ligam ou não."], [Search, "Busca em bases públicas", "Certidões consultadas direto nas bases abertas, como Ministério da Fazenda e Ministério da Agricultura."], [Plug, "Integração com ERP", "Carga de fornecedores e informações via API, para ERPs com integração aberta."]] as const).map(([Icon, t, d]) => (
-          <div key={t} className="rounded-2xl border border-primary-foreground/10 bg-primary-foreground/[0.06] p-8">
-            <span className="grid size-16 place-items-center rounded-xl bg-accent text-accent-foreground"><Icon size={30} /></span>
-            <h3 className="mt-6 font-display text-[28px] font-bold text-primary-foreground">{t}</h3>
-            <p className="mt-3 text-[19px] leading-[1.5] text-primary-foreground/75">{d}</p>
-          </div>
-        ))}
-      </div>
-      <p className="mx-auto rounded-full border border-primary-foreground/15 px-6 py-2.5 text-[17px] text-primary-foreground/80">Recursos opcionais, contratados à parte. Valores definidos no lançamento.</p>
-    </div>
-  </Slide>
-);
-
 const S11 = () => (
-  <Slide n={11} decor={<LightEcho />}>
-    <Header n="06" label="Quem é a MyTS" />
+  <Slide n={10} decor={<LightEcho />}>
+    <Header n="05" label="Quem é a MyTS" />
     <div className="mt-2 grid flex-1 grid-cols-[1fr_540px] items-center gap-14">
       <div>
         <Title size={52}>My Trusted Source.<br /><span className="text-accent">Nascemos na indústria de alimentos.</span></Title>
@@ -394,56 +375,39 @@ const S11 = () => (
 );
 
 const S12 = () => {
-  const rows = [["Meus Fornecedores: homologação e monitoramento (até 600 fornecedores)", "R$ 1.200,00"], ["Meus Documentos: GED, lista mestra e licenças", "R$ 590,00"], ["Meus Processos: homologação, RNC e automações", "R$ 600,00"], ["14 acessos adicionais (15 no total, 1 incluso)", "R$ 420,00"], ["Condição para escopo completo", "− R$ 220,00"]];
+  const plans = [
+    { name: "MyTS Plus", price: "R$ 1.320,00", setup: "R$ 2.640,00", items: ["Meus Documentos: GED, lista mestra e licenças", "15 usuários da equipe Homy"] },
+    { name: "MyTS Pro", price: "R$ 2.040,00", setup: "R$ 4.080,00", items: ["Meus Documentos: GED, lista mestra e licenças", "Meus Fornecedores: homologação e monitoramento", "Meus Processos: processos internos e RNC", "15 usuários da equipe Homy"] },
+  ];
   return (
-    <Slide n={12} decor={<LightEcho />}>
-      <Header n="07" label="Investimento · escopo completo" />
-      <Title>Investimento.</Title>
-      <div className="grid flex-1 grid-cols-[1fr_440px] items-center gap-8">
-        <div className="overflow-hidden rounded-lg border border-border bg-card shadow-card">
-          <div className="grid grid-cols-[1fr_200px] bg-primary px-7 py-3 text-[14px] font-bold uppercase text-primary-foreground" style={{ letterSpacing: "0.14em" }}><span>Item</span><span className="text-right">Valor mensal</span></div>
-          {rows.map(([i, v], k) => <div key={i} className={`grid grid-cols-[1fr_200px] border-b border-border px-7 py-3 text-[19px] ${k === 4 ? "text-success" : "text-foreground"}`}><span>{i}</span><span className="text-right font-bold">{v}</span></div>)}
-          <div className="grid grid-cols-[1fr_200px] items-center bg-accent/10 px-7 py-3.5"><b className="font-display text-[22px] text-foreground">Mensalidade</b><b className="text-right font-display text-[30px] text-accent">R$ 2.590,00</b></div>
-          <div className="px-7 py-3 text-[16px] text-muted-foreground">Acesso gratuito para todos os fornecedores, sem custo adicional por fornecedor.</div>
+    <Slide n={11} decor={<LightEcho />}>
+      <Header n="06" label="Investimento e implantação" />
+      <Title>Dois planos. <span className="text-accent">A Homy escolhe.</span></Title>
+      <div className="flex flex-1 flex-col justify-center gap-6">
+        <div className="grid grid-cols-2 gap-8">
+          {plans.map((p, k) => (
+            <div key={p.name} className={`flex flex-col rounded-2xl border p-8 shadow-card ${k === 1 ? "border-accent bg-card" : "border-border bg-card"}`}>
+              <div className="flex items-center gap-4"><span className="grid size-14 place-items-center rounded-xl bg-accent/10 text-accent">{k === 0 ? <FileText size={28} /> : <Layers size={28} />}</span><h3 className="font-display text-[34px] font-bold text-foreground">{p.name}</h3>{k === 1 && <Pill>Completo</Pill>}</div>
+              <div className="flex-1">{p.items.map((i) => <Check key={i} b={i} />)}</div>
+              <div className="mt-6 flex items-end justify-between border-t border-border pt-5">
+                <div><p className="text-[14px] text-muted-foreground">Mensalidade</p><p className="font-display text-[44px] font-bold text-accent">{p.price}<span className="text-[18px] text-muted-foreground">/mês</span></p></div>
+                <div className="text-right"><p className="text-[14px] text-muted-foreground">Implantação · pagamento único</p><p className="font-display text-[26px] font-bold text-foreground">{p.setup}</p></div>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="space-y-4">
-          <div className="rounded-lg bg-primary p-6"><p className="text-[15px] font-bold uppercase text-accent-glow" style={{ letterSpacing: "0.14em" }}>Implantação · pagamento único</p><p className="mt-2 font-display text-[48px] font-bold text-primary-foreground">R$ 3.500,00</p><p className="text-[15px] leading-[1.4] text-primary-foreground/75">Setup dos processos, estrutura de requisitos e onboarding dos fornecedores.</p></div>
-          <div className="rounded-lg border border-border bg-card p-5 shadow-card"><Clock className="text-accent" /><p className="mt-2 text-[14px] text-muted-foreground">Validade da proposta</p><p className="font-display text-[24px] font-bold text-foreground">até 31/01/2027</p></div>
-          <p className="text-[16px] leading-[1.5] text-muted-foreground">Para começar em janeiro, <b className="text-foreground">podemos ajustar as condições do primeiro trimestre.</b></p>
+        <div className="flex items-center gap-4 rounded-lg bg-primary px-7 py-4">
+          <Sparkles size={24} className="shrink-0 text-accent-glow" />
+          <p className="text-[19px] text-primary-foreground">Acesso gratuito para todos os fornecedores. Proposta válida <b className="text-accent-glow">até 31/01/2027.</b></p>
         </div>
       </div>
     </Slide>
   );
 };
 
-const S13 = () => (
-  <Slide n={13} decor={<LightEcho side="left" />}>
-    <Header n="07" label="Investimento · escopos separados" />
-    <Title>Se preferir começar <span className="text-accent">por uma frente.</span></Title>
-    <div className="flex flex-1 flex-col justify-center gap-6">
-      <div className="grid grid-cols-2 gap-8">
-        {([[FileText, "Qualidade", "Meus Documentos + Meus Processos", "8 usuários (1 incluso)", "R$ 1.400,00"], [Users, "Fornecedores", "Meus Fornecedores (até 600 fornecedores)", "7 usuários (1 incluso)", "R$ 1.380,00"]] as const).map(([Icon, t, m, u, v]) => (
-          <div key={t} className="rounded-2xl border border-border bg-card p-8 shadow-card">
-            <div className="flex items-center gap-4"><span className="grid size-14 place-items-center rounded-xl bg-accent/10 text-accent"><Icon size={28} /></span><h3 className="font-display text-[32px] font-bold text-foreground">{t}</h3></div>
-            <Check b={m} /><Check b={u} />
-            <div className="mt-6 flex items-end justify-between border-t border-border pt-5">
-              <div><p className="text-[14px] text-muted-foreground">Mensalidade</p><p className="font-display text-[40px] font-bold text-accent">{v}<span className="text-[18px] text-muted-foreground">/mês</span></p></div>
-              <div className="text-right"><p className="text-[14px] text-muted-foreground">Implantação</p><p className="font-display text-[24px] font-bold text-foreground">R$ 2.100,00</p></div>
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className="flex items-center gap-4 rounded-lg bg-primary px-7 py-5">
-        <Sparkles size={26} className="shrink-0 text-accent-glow" />
-        <p className="text-[21px] text-primary-foreground">Contratando as duas frentes juntas, a Homy economiza <b className="text-accent-glow">R$ 190,00 por mês</b> e <b className="text-accent-glow">R$ 700,00 na implantação.</b></p>
-      </div>
-    </div>
-  </Slide>
-);
-
 const S14 = () => (
-  <Slide n={14} dark decor={<DarkEcho pos="-bottom-56 -right-32" size={520} />}>
-    <Header n="07" label="Implantação" dark />
+  <Slide n={12} dark decor={<DarkEcho pos="-bottom-56 -right-32" size={520} />}>
+    <Header n="06" label="Implantação" dark />
     <Title dark>Do aceite à operação, <span className="text-accent-glow">em 5 etapas.</span></Title>
     <div className="flex flex-1 flex-col justify-center gap-5">
       <div className="relative w-full">
@@ -474,8 +438,8 @@ const S14 = () => (
 );
 
 const S15 = () => (
-  <Slide n={15} decor={<LightEcho />}>
-    <Header n="08" label="Condições gerais" />
+  <Slide n={13} decor={<LightEcho />}>
+    <Header n="07" label="Condições gerais" />
     <Title>Condições gerais.</Title>
     <div className="grid flex-1 grid-cols-[580px_1fr] items-center gap-10">
       <div className="space-y-4">
@@ -510,7 +474,7 @@ const S15 = () => (
 );
 
 const S16 = () => (
-  <Slide n={16} dark decor={<><Grid dark /><Glyph size={760} tone="light" opacity={0.05} className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" /></>}>
+  <Slide n={14} dark decor={<><Grid dark /><Glyph size={760} tone="light" opacity={0.05} className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" /></>}>
     <div className="flex items-center justify-between"><img src={mytsLogo} alt="MyTS" className="h-[44px] w-auto" style={{ filter: "brightness(0) invert(1)" }} /><Pill dark><Handshake size={18} className="mr-2" />Próximo passo</Pill></div>
     <div className="flex flex-1 flex-col items-center justify-center text-center">
       <ClientSeal size={96} />
@@ -531,7 +495,7 @@ const PropostaHomy = () => {
       <Helmet><title>Proposta Homy Química · MyTS</title><meta name="description" content="Proposta comercial e técnica MyTS para a Homy Química." /></Helmet>
       <style>{`html,body,#root{margin:0;padding:0;background:hsl(var(--primary))}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:1600px 900px landscape;margin:0}@media print{.no-print{display:none!important}.slide-frame{border-radius:0!important;break-after:page;page-break-after:always}}`}</style>
       {!print && <Button onClick={() => window.open(`${window.location.pathname}?print`, "_blank")} className="no-print fixed right-6 top-6 z-50 h-12 rounded-full bg-accent px-6 text-accent-foreground shadow-cta"><Download />Baixar PDF</Button>}
-      {[S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14, S15, S16].map((C, i) => <C key={i} />)}
+      {[S01, S02, S03, S04, S05, S06, S07, S08, S09, S11, S12, S14, S15, S16].map((C, i) => <C key={i} />)}
     </main>
   );
 };
