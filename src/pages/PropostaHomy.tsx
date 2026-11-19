@@ -119,7 +119,7 @@ const S01 = () => (
         <ClientSeal size={72} />
         <div><p className="text-[16px] font-bold uppercase text-primary-foreground/60" style={{ letterSpacing: "0.14em" }}>Preparada para</p><p className="font-display text-[30px] font-bold text-primary-foreground">Homy Química</p></div>
         <span className="mx-4 h-12 w-px bg-primary-foreground/20" />
-        <div><p className="text-[16px] font-bold uppercase text-primary-foreground/60" style={{ letterSpacing: "0.14em" }}>Por</p><p className="text-[22px] text-primary-foreground"><b>André Tanzi</b> · Diretor Comercial · andre.tanzi@myt-s.com</p></div>
+        <div><p className="text-[16px] font-bold uppercase text-primary-foreground/60" style={{ letterSpacing: "0.14em" }}>Por</p><p className="text-[22px] text-primary-foreground"><b>Túlio dos Santos</b> · Supervisor Comercial · tulio.santos@myt-s.com</p></div>
       </div>
     </div>
   </Slide>
@@ -169,7 +169,7 @@ const S03 = () => (
       <div className="rounded-lg border border-border bg-card p-8 shadow-card">
         <p className="text-[15px] font-bold uppercase text-accent" style={{ letterSpacing: "0.14em" }}>Seus contatos na MyTS</p>
         {[
-          ["Comercial", "André Tanzi", "Diretor Comercial", "andre.tanzi@myt-s.com", "(14) 99637-0596"],
+          ["Comercial", "Túlio dos Santos", "Supervisor Comercial", "tulio.santos@myt-s.com", "(14) 99128-6962"],
           ["Implantação e suporte", "Felipe Dantas ou Guilherme Aliaga", "", "suporte@myt-s.com", "(14) 99671-7173"],
         ].map(([a, n, r, e, p]) => (
           <div key={a} className="mt-6 border-t border-border pt-5">
@@ -480,8 +480,8 @@ const S16 = () => (
       <ClientSeal size={96} />
       <h2 className="mt-8 max-w-[1200px] font-display text-[56px] font-bold leading-[1.08] text-primary-foreground">Licenças, fornecedores e documentos em um só lugar.<br /><span className="text-accent-glow">Fornecedor em dia e lista mestra pronta para a auditoria.</span></h2>
       <div className="mt-10 flex gap-4">
-        <a href="mailto:andre.tanzi@myt-s.com" className="flex items-center gap-3 rounded-xl bg-accent px-6 py-4 text-[21px] font-bold text-accent-foreground"><Mail size={23} />andre.tanzi@myt-s.com</a>
-        <span className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 px-6 py-4 text-[21px] font-bold text-primary-foreground"><Phone size={23} />(14) 99637-0596</span>
+        <a href="mailto:tulio.santos@myt-s.com" className="flex items-center gap-3 rounded-xl bg-accent px-6 py-4 text-[21px] font-bold text-accent-foreground"><Mail size={23} />tulio.santos@myt-s.com</a>
+        <a href="https://wa.me/5514991286962" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 px-6 py-4 text-[21px] font-bold text-primary-foreground"><Phone size={23} />(14) 99128-6962</a>
         <a href="https://myt-s.com" className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 px-6 py-4 text-[21px] font-bold text-primary-foreground"><Globe2 size={23} />myt-s.com</a>
       </div>
     </div>
