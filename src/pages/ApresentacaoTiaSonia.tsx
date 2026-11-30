@@ -236,42 +236,70 @@ const S04 = () => (
 );
 
 /* 5 — Automação */
-const Node = ({ icon: Icon, t, s, tone = "card" }: { icon: LucideIcon; t: string; s: string; tone?: "card" | "accent" | "warn" }) => (
-  <div className={`flex items-center gap-3 rounded-lg border px-4 py-3 ${tone === "accent" ? "border-accent bg-accent/10" : tone === "warn" ? "border-destructive/40 bg-destructive/10" : "border-border bg-card"}`}>
-    <span className={`grid size-10 shrink-0 place-items-center rounded-lg ${tone === "warn" ? "bg-destructive/15 text-destructive" : "bg-accent/10 text-accent"}`}><Icon size={21} /></span>
-    <div className="min-w-0"><p className="text-[17px] font-bold leading-tight text-foreground">{t}</p><p className="text-[13px] text-muted-foreground">{s}</p></div>
-  </div>
+const NW = 180;
+const NH = 72;
+const FlowNode = ({ x, y, icon: Icon, t, s, tone = "card" }: { x: number; y: number; icon: LucideIcon; t: string; s: string; tone?: "card" | "ok" | "warn" | "ask" | "dark" }) => {
+  const box = { card: "border-border bg-card", ok: "border-success/40 bg-success/10", warn: "border-destructive/40 bg-destructive/10", ask: "border-2 border-dashed border-accent bg-accent/5", dark: "border-primary bg-primary" }[tone];
+  const ico = { card: "bg-accent/10 text-accent", ok: "bg-success/15 text-success", warn: "bg-destructive/15 text-destructive", ask: "bg-accent/10 text-accent", dark: "bg-primary-foreground/10 text-accent-glow" }[tone];
+  return (
+    <div className={`absolute flex items-center gap-2.5 rounded-lg border px-3 shadow-card ${box}`} style={{ left: x, top: y, width: NW, height: NH }}>
+      <span className={`grid size-9 shrink-0 place-items-center rounded-lg ${ico}`}><Icon size={19} /></span>
+      <div className="min-w-0"><p className={`text-[16px] font-bold leading-tight ${tone === "dark" ? "text-primary-foreground" : "text-foreground"}`}>{t}</p><p className={`text-[12px] leading-tight ${tone === "dark" ? "text-primary-foreground/70" : "text-muted-foreground"}`}>{s}</p></div>
+    </div>
+  );
+};
+const FlowTag = ({ x, y, children, tone }: { x: number; y: number; children: React.ReactNode; tone: "ok" | "warn" | "muted" }) => (
+  <span className={`absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-2.5 py-0.5 text-[12px] font-bold ${tone === "ok" ? "bg-success text-white" : tone === "warn" ? "bg-destructive text-white" : "bg-secondary text-muted-foreground"}`} style={{ left: x, top: y }}>{children}</span>
 );
 const S05 = () => (
   <Slide n={5} decor={<LightEcho />} notes={[{ kind: "Demo", text: "O fluxo do IQF." }]}>
     <Header n="04" label="Meus Processos" />
     <Title size={48}>Automação: vocês desenham, <span className="text-accent">o sistema executa.</span></Title>
-    <div className="grid flex-1 grid-cols-[560px_1fr] items-center gap-10">
+    <div className="grid flex-1 grid-cols-[430px_1fr] items-center gap-10">
       <div className="space-y-3.5">
         <Point icon={ClipboardCheck} t="Etapas com responsável" d="Formulário, avaliação e aprovação, cada uma com o seu responsável." />
         <Point icon={GitBranch} t="Condicionais" d="A resposta define o caminho. Por exemplo: nota abaixo da meta abre um plano de ação." />
         <Point icon={BellRing} t="Quando → somente se → então" d="Notifica, lembra antes do prazo e alerta quando venceu." />
         <Point icon={History} t="Tudo registrado" d="Versões, modelos prontos e o registro de cada automação executada." />
       </div>
-      <Window title="MyTS · Meus Processos · editor de fluxo">
-        <div className="p-6">
-          <div className="grid grid-cols-[1fr_28px_1fr_28px_1fr] items-center">
-            <Node icon={FileText} t="Formulário" s="Fornecedor · 5 dias" />
-            <ArrowRight size={20} className="mx-auto text-accent" />
-            <Node icon={ClipboardCheck} t="Avaliação" s="Qualidade · 3 dias" />
-            <ArrowRight size={20} className="mx-auto text-accent" />
-            <div className="rounded-lg border-2 border-dashed border-accent bg-accent/5 px-4 py-3 text-center"><p className="flex items-center justify-center gap-2 text-[13px] font-bold uppercase text-accent" style={{ letterSpacing: "0.1em" }}><GitBranch size={15} />Condicional</p><p className="mt-1 text-[17px] font-bold text-foreground">Nota ≥ meta?</p></div>
-          </div>
-          <div className="mt-4 grid grid-cols-2 gap-4">
-            <div><p className="mb-2 text-[13px] font-bold uppercase text-success" style={{ letterSpacing: "0.1em" }}>Sim</p><Node icon={UserCheck} t="Aprovação" s="Gestor da Qualidade" tone="accent" /></div>
-            <div><p className="mb-2 text-[13px] font-bold uppercase text-destructive" style={{ letterSpacing: "0.1em" }}>Não</p><Node icon={AlertTriangle} t="Plano de ação" s="Aberto automaticamente" tone="warn" /></div>
-          </div>
-          <div className="mt-5 rounded-lg bg-primary p-4">
-            <p className="flex items-center gap-2 text-[13px] font-bold uppercase text-accent-glow" style={{ letterSpacing: "0.14em" }}><Zap size={15} />Regra de automação</p>
-            <div className="mt-3 grid grid-cols-3 gap-3">
-              {[["Quando", "faltam 7 dias para o prazo"], ["Somente se", "a etapa ainda está pendente"], ["Então", "lembra o responsável"]].map(([k, v]) => (
-                <div key={k} className="rounded-md bg-primary-foreground/10 px-3 py-2.5"><p className="text-[12px] font-bold uppercase text-accent-glow" style={{ letterSpacing: "0.1em" }}>{k}</p><p className="mt-0.5 text-[15px] font-semibold leading-[1.3] text-primary-foreground">{v}</p></div>
-              ))}
+      <Window title="MyTS · Automação · Avaliação de fornecedor">
+        <div className="flex items-center justify-between border-b border-border bg-secondary/60 px-6 py-2.5">
+          <div className="flex gap-5 text-[14px] font-bold text-muted-foreground"><span className="text-accent">Etapas <i className="ml-1 rounded-full bg-accent/10 px-2 not-italic">8</i></span><span>Automações <i className="ml-1 rounded-full bg-secondary px-2 not-italic">4</i></span></div>
+          <div className="flex rounded-full border border-border bg-card p-0.5 text-[13px] font-bold text-muted-foreground">{["Editor", "Diagrama", "Pré-visualizar"].map((t) => <span key={t} className={`rounded-full px-3 py-1 ${t === "Diagrama" ? "bg-primary text-primary-foreground" : ""}`}>{t}</span>)}</div>
+        </div>
+        <div className="px-6 pb-4 pt-5">
+          <div className="relative mx-auto" style={{ width: 880, height: 392 }}>
+            <svg aria-hidden className="absolute inset-0" width={880} height={392} fill="none" stroke="hsl(var(--accent))" strokeWidth={2.5} strokeLinecap="round" strokeLinejoin="round">
+              <defs><marker id="ts-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="hsl(var(--accent))" stroke="none" /></marker><marker id="ts-arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="hsl(var(--destructive))" stroke="none" /></marker></defs>
+              <path d="M180 46 H226" markerEnd="url(#ts-arrow)" />
+              <path d="M410 46 H456" markerEnd="url(#ts-arrow)" />
+              <path d="M640 46 H696" markerEnd="url(#ts-arrow)" />
+              <path d="M790 82 V156" markerEnd="url(#ts-arrow)" />
+              <path d="M790 232 V306" markerEnd="url(#ts-arrow)" />
+              <g stroke="hsl(var(--destructive))" strokeDasharray="7 6">
+                <path d="M550 82 V156" markerEnd="url(#ts-arrow-red)" />
+                <path d="M460 196 H414" markerEnd="url(#ts-arrow-red)" />
+                <path d="M320 160 V86" markerEnd="url(#ts-arrow-red)" />
+              </g>
+            </svg>
+            <FlowNode x={0} y={10} icon={FileText} t="Abertura" s="Formulário · início" />
+            <FlowNode x={230} y={10} icon={ClipboardCheck} t="Revisão" s="SLA de 3 dias" />
+            <FlowNode x={460} y={10} icon={GitBranch} t="Nota ≥ meta?" s="Condicional" tone="ask" />
+            <FlowNode x={700} y={10} icon={UserCheck} t="Aprovação" s="SLA de 2 dias" />
+            <FlowNode x={460} y={160} icon={AlertTriangle} t="RNC" s="Aberta sozinha" tone="warn" />
+            <FlowNode x={230} y={160} icon={Wrench} t="Plano de ação" s="SLA de 10 dias" tone="warn" />
+            <FlowNode x={700} y={160} icon={CheckCircle2} t="Concluído" s="Histórico registrado" tone="ok" />
+            <FlowNode x={700} y={310} icon={BellRing} t="Notificação" s="E-mail e plataforma" tone="dark" />
+            <FlowTag x={668} y={46} tone="ok">Sim</FlowTag>
+            <FlowTag x={550} y={120} tone="warn">Não</FlowTag>
+            <FlowTag x={320} y={122} tone="muted">volta para revisão</FlowTag>
+            <div className="absolute left-0 rounded-lg bg-primary p-3.5" style={{ top: 300, width: 640 }}>
+              <p className="flex items-center gap-2 text-[12px] font-bold uppercase text-accent-glow" style={{ letterSpacing: "0.14em" }}><Zap size={14} />Regra de automação</p>
+              <div className="mt-2 grid grid-cols-3 gap-2.5">
+                {[["Quando", "faltam 2 dias para o SLA"], ["Somente se", "a etapa está pendente"], ["Então", "lembra o responsável"]].map(([k, v]) => (
+                  <div key={k} className="rounded-md bg-primary-foreground/10 px-3 py-1.5"><p className="text-[11px] font-bold uppercase text-accent-glow" style={{ letterSpacing: "0.1em" }}>{k}</p><p className="text-[14px] font-semibold leading-[1.25] text-primary-foreground">{v}</p></div>
+                ))}
+              </div>
             </div>
           </div>
           <Fict />
@@ -331,29 +359,18 @@ const S06 = () => (
 
 /* 7 — Próximo passo */
 const S07 = () => (
-  <Slide n={7} dark decor={<DarkEcho pos="-bottom-56 -right-32" size={560} />}>
-    <div className="flex items-center justify-between"><Header n="06" label="Próximo passo" dark /><ClientSeal size={64} /></div>
-    <div className="grid flex-1 grid-cols-[1fr_640px] items-center gap-12">
-      <div>
-        <Title dark size={58} max={760}>Um piloto com um fluxo real <span className="text-accent-glow">da {CLIENT}.</span></Title>
-        <p className="mt-6 max-w-[720px] text-[23px] leading-[1.45] text-primary-foreground/80">A gente mede o ponto de partida e compara depois, <b className="text-primary-foreground">com os números de vocês.</b></p>
-        <div className="mt-9 flex flex-wrap gap-3">
-          <a href="mailto:tulio.santos@myt-s.com" className="flex items-center gap-3 rounded-xl bg-accent px-5 py-3.5 text-[19px] font-bold text-accent-foreground"><Mail size={21} />tulio.santos@myt-s.com</a>
-          <a href="https://wa.me/5514991286962" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 px-5 py-3.5 text-[19px] font-bold text-primary-foreground"><Phone size={21} />(14) 99128-6962</a>
-        </div>
-        <p className="mt-4 text-[17px] text-primary-foreground/60">Túlio dos Santos · Supervisor Comercial · myt-s.com</p>
+  <Slide n={7} dark decor={<><Grid dark /><div aria-hidden className="absolute -left-40 -top-40 size-[520px] rounded-full bg-accent/20 blur-[120px]" /><Glyph size={760} tone="light" opacity={0.05} className="left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2" /></>}>
+    <div className="flex items-center justify-between"><img src={mytsLogo} alt="MyTS" className="h-[44px] w-auto" style={{ filter: "brightness(0) invert(1)" }} /><Pill dark><Handshake size={18} className="mr-2" />Próximo passo</Pill></div>
+    <div className="flex flex-1 flex-col items-center justify-center text-center">
+      <ClientSeal size={96} />
+      <h2 className="mt-8 max-w-[1200px] font-display text-[62px] font-bold leading-[1.08] text-primary-foreground">Um piloto com um fluxo real<br /><span className="text-accent-glow">da {CLIENT}.</span></h2>
+      <p className="mt-6 max-w-[900px] text-[24px] leading-[1.45] text-primary-foreground/80">A gente mede o ponto de partida e compara depois, <b className="text-primary-foreground">com os números de vocês.</b></p>
+      <div className="mt-10 flex gap-4">
+        <a href="mailto:tulio.santos@myt-s.com" className="flex items-center gap-3 rounded-xl bg-accent px-6 py-4 text-[21px] font-bold text-accent-foreground"><Mail size={23} />tulio.santos@myt-s.com</a>
+        <a href="https://wa.me/5514991286962" target="_blank" rel="noreferrer" className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 px-6 py-4 text-[21px] font-bold text-primary-foreground"><Phone size={23} />(14) 99128-6962</a>
+        <a href="https://myt-s.com" className="flex items-center gap-3 rounded-xl border border-primary-foreground/20 bg-primary-foreground/10 px-6 py-4 text-[21px] font-bold text-primary-foreground"><Globe2 size={23} />myt-s.com</a>
       </div>
-      <div className="rounded-2xl bg-card p-7 shadow-elegant">
-        <div className="grid grid-cols-[1fr_130px_130px] items-center gap-3 border-b border-border pb-3 text-[13px] font-bold uppercase text-muted-foreground" style={{ letterSpacing: "0.12em" }}><span>O que vamos medir</span><span className="text-center">Hoje</span><span className="text-center text-accent">Com a MyTS</span></div>
-        {([[Clock, "Horas por fornecedor"], [FileCheck2, "Documentos vencidos"], [Send, "Tempo até aprovar"]] as const).map(([Icon, t]) => (
-          <div key={t} className="grid grid-cols-[1fr_130px_130px] items-center gap-3 border-b border-border py-5">
-            <p className="flex items-center gap-4 text-[23px] font-bold text-foreground"><span className="grid size-12 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent"><Icon size={24} /></span>{t}</p>
-            <span className="rounded-lg border border-dashed border-border py-3 text-center text-[15px] font-semibold text-muted-foreground">ponto de partida</span>
-            <span className="rounded-lg border border-dashed border-accent/50 bg-accent/5 py-3 text-center text-[15px] font-semibold text-accent">a comparar</span>
-          </div>
-        ))}
-        <p className="mt-4 flex items-center gap-2 text-[17px] text-muted-foreground"><Users size={19} className="text-accent" />Ganho comprovado sobre uma linha de base real, sem percentual prometido.</p>
-      </div>
+      <p className="mt-5 text-[18px] text-primary-foreground/60">Túlio dos Santos · Supervisor Comercial</p>
     </div>
   </Slide>
 );

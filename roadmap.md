@@ -33,3 +33,5 @@
 - [x] Enxugar deck Zelopack: remover o fluxo do slide 6 e o slide de análise técnica (agora 10 slides)
 
 - [x] Criar apresentação MyTS 2.0 para a Tia Sônia em 7 slides, com a logo enviada na capa e no encerramento; 7 páginas do PDF conferidas
+
+- [x] Tia Sônia: quadro "vamos medir" removido do último slide e tela de processos trocada por fluxograma com linhas (revisão, RNC, SLA, aprovação, conclusão, notificação); PDF conferido
