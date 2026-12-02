@@ -35,3 +35,5 @@
 - [x] Criar apresentação MyTS 2.0 para a Tia Sônia em 7 slides, com a logo enviada na capa e no encerramento; 7 páginas do PDF conferidas
 
 - [x] Tia Sônia: quadro "vamos medir" removido do último slide e tela de processos trocada por fluxograma com linhas (revisão, RNC, SLA, aprovação, conclusão, notificação); PDF conferido
+
+- [x] Criar proposta comercial Tia Sônia em `/proposta-tia-sonia`, no padrão Homy, com MyTS Pro a R$ 2.040/mês e implantação de R$ 4.080, RNC e homologação como processos, 190 fornecedores, 4 usuários; 4 testes aprovados, botão de exportação e 14 páginas do PDF conferidos

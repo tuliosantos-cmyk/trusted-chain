@@ -19,3 +19,4 @@
 
 - Keep the standard MyTS slide template catalog at `/apresentacao-padrao` as the reference set of reusable layouts for future decks and a presentation generator.
 - Keep the Tia Sônia MyTS 2.0 sales deck at `/apresentacao-tia-sonia` as an independent 1600×900 deck; show speaker notes outside the slide canvas and exclude them from print so the PDF stays client-ready.
+- Keep the Tia Sônia commercial proposal at `/proposta-tia-sonia` as an independent 1600×900 deck following the Homy MyTS-branded pattern, with client scope and pricing in a separately tested data module.
