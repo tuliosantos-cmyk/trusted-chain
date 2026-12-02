@@ -11,12 +11,15 @@ describe("proposta comercial da Tia Sônia", () => {
     expect(tiaSoniaProposal.processes).toEqual(["Homologação de fornecedores", "RNC de fornecedores"]);
   });
 
-  it("usa o MyTS Pro com mensalidade de R$ 2.040", () => {
+  it("soma R$ 1.080 do MyTS Pro e R$ 80 pelos 4 acessos", () => {
     expect(tiaSoniaProposal.planName).toBe("MyTS Pro");
-    expect(tiaSoniaMonthlyTotal).toBe(2040);
+    expect(tiaSoniaProposal.baseMonthly).toBe(1080);
+    expect(tiaSoniaProposal.accessMonthly).toBe(80);
+    expect(tiaSoniaMonthlyTotal).toBe(1160);
   });
 
-  it("mantém a implantação do plano em R$ 4.080", () => {
-    expect(tiaSoniaSetupTotal).toBe(4080);
+  it("calcula a implantação como o dobro da mensalidade base: R$ 2.160", () => {
+    expect(tiaSoniaSetupTotal).toBe(2160);
+    expect(tiaSoniaSetupTotal).toBe(tiaSoniaProposal.baseMonthly * 2);
   });
 });

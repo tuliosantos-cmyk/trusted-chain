@@ -392,7 +392,7 @@ const S11 = () => (
           <Check b="4 usuários" d="Acessos para a equipe Tia Sônia." />
         </div>
         <div className="mt-7 flex items-end justify-between border-t border-border pt-5">
-          <div><p className="text-[14px] text-muted-foreground">Mensalidade</p><p className="font-display text-[48px] font-bold text-accent">{monthly}<span className="text-[18px] text-muted-foreground">/mês</span></p></div>
+          <div><p className="text-[14px] text-muted-foreground">Mensalidade</p><p className="font-display text-[48px] font-bold text-accent">{monthly}<span className="text-[18px] text-muted-foreground">/mês</span></p><p className="mt-1 text-[13px] text-muted-foreground">R$ 1.080,00 do plano + R$ 80,00 pelos 4 acessos</p></div>
           <div className="text-right"><p className="text-[14px] text-muted-foreground">Implantação · pagamento único</p><p className="font-display text-[30px] font-bold text-foreground">{setup}</p></div>
         </div>
       </div>

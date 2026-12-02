@@ -3,13 +3,13 @@ export const tiaSoniaProposal = {
   planName: "MyTS Pro",
   supplierCount: 190,
   userCount: 4,
-  monthly: 2040,
-  setup: 4080,
+  baseMonthly: 1080,
+  accessMonthly: 80,
   processes: ["Homologação de fornecedores", "RNC de fornecedores"],
 } as const;
 
-export const tiaSoniaMonthlyTotal = tiaSoniaProposal.monthly;
-export const tiaSoniaSetupTotal = tiaSoniaProposal.setup;
+export const tiaSoniaMonthlyTotal = tiaSoniaProposal.baseMonthly + tiaSoniaProposal.accessMonthly;
+export const tiaSoniaSetupTotal = tiaSoniaProposal.baseMonthly * 2;
 
 export const formatProposalBRL = (value: number) =>
   new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(value);
