@@ -2,8 +2,12 @@ import { describe, expect, it } from "vitest";
 import { lpgMonthlyTotal, lpgProposal, lpgSetupLabel } from "./lpg-proposal";
 
 describe("proposta comercial da LPG Foods", () => {
-  it("mantém o escopo de até 100 fornecedores e 3 acessos da Qualidade", () => {
-    expect(lpgProposal.supplierCount).toBe(100);
+  it("permite até 200 fornecedores no plano, sem afirmar a quantidade real da LPG", () => {
+    expect(lpgProposal.supplierLimit).toBe(200);
+    expect(lpgProposal).not.toHaveProperty("supplierCount");
+  });
+
+  it("inclui 3 acessos", () => {
     expect(lpgProposal.userCount).toBe(3);
   });
 
@@ -35,8 +39,4 @@ describe("proposta comercial da LPG Foods", () => {
     expect(lpgProposal.annualTotal).toBe(lpgProposal.baseMonthly * 12);
   });
 
-  it("inclui o bônus de RNC e IQF com lançamento em 01/03/2027", () => {
-    expect(lpgProposal.bonus).toContain("RNC e IQF");
-    expect(lpgProposal.bonus).toContain("01/03/2027");
-  });
 });

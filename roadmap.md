@@ -41,3 +41,5 @@
 - [x] Corrigir proposta Tia Sônia para mensalidade base de R$ 1.080 + R$ 80 pelos 4 acessos (total R$ 1.160) e implantação de R$ 2.160; 4 testes aprovados e 14 páginas do PDF v2 conferidas
 
 - [x] Criar proposta comercial LPG Foods em `/proposta-lpg`, no padrão Tia Sônia, com 100 fornecedores, 3 acessos, MyTS Pro a R$ 1.080, implantação de R$ 2.160, homologação, RNC, documentos e bônus de RNC/IQF; 14 páginas do PDF v1 revisadas, exportação pelo botão e 11 testes aprovados
+
+- [x] Revisar proposta LPG: cores padrão MyTS restauradas, 3 acessos simplificados, até 200 fornecedores como limite do plano e bônus removido; capa e implantação sem 1.0, 7 testes aprovados, 14 telas e PDF v2 conferidos sem cortes.

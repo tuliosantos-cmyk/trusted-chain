@@ -15,19 +15,13 @@ import mytsMark from "@/assets/myts-mark.svg?raw";
 import labImg from "@/assets/catupiry/laticinio-qualidade.jpg";
 import clientLogo from "@/assets/lpg/lpg-foods-logo.png.asset.json";
 
-/* Proposta LPG Foods — padrão visual MyTS das propostas anteriores, com acentos da marca do cliente. */
+/* Proposta LPG Foods — padrão visual MyTS das propostas anteriores. */
 const W = 1600;
 const H = 900;
 const P = 64;
 const TOTAL = 14;
 const CLIENT = lpgProposal.client;
 const monthly = formatLpgBRL(lpgMonthlyTotal);
-
-const brandStyle = {
-  "--accent": "0 82% 34%",
-  "--accent-foreground": "0 0% 100%",
-  "--accent-glow": "39 88% 62%",
-} as React.CSSProperties;
 
 const usePrintMode = () => {
   const [print, setPrint] = useState(false);
@@ -116,7 +110,7 @@ const Check = ({ b, d }: { b: string; d?: string }) => (
 
 const S01 = () => (
   <Slide n={1} dark decor={<><Grid dark /><div aria-hidden className="absolute -left-40 -top-40 size-[560px] rounded-full bg-accent/25 blur-[130px]" /><Glyph size={560} tone="glow" opacity={0.42} className="-right-[90px] top-[140px]" /></>}>
-    <div className="flex items-center justify-between"><img src={mytsLogo} alt="MyTS" className="h-[44px] w-auto" style={{ filter: "brightness(0) invert(1)" }} /><Pill dark>Versão 1.0 · 09/12/2026</Pill></div>
+    <div className="flex items-center justify-between"><img src={mytsLogo} alt="MyTS" className="h-[44px] w-auto" style={{ filter: "brightness(0) invert(1)" }} /><Pill dark>Proposta v1 · 09/12/2026</Pill></div>
     <div className="flex flex-1 flex-col justify-center">
       <p className="text-[22px] font-semibold uppercase text-accent-glow" style={{ letterSpacing: "0.16em" }}>Proposta comercial e técnica</p>
       <h1 className="mt-6 max-w-[1190px] font-display text-[65px] font-bold leading-[1.03] text-primary-foreground">Homologação e RNC de fornecedores, <span className="text-accent-glow">prontos para a certificação.</span></h1>
@@ -141,8 +135,8 @@ const S02 = () => (
       <div className="space-y-4">
         {([
           [Layers, "O quê", "Voltar a ter o controle de fornecedores e documentos num lugar só, agora com homologação por processo, RNC e gestão de documentos internos.", null],
-          [Users, "Para quem", "Até 100 fornecedores, com acesso sem custo, e 3 acessos da Qualidade LPG.", null],
-          [Sparkles, "Investimento · MyTS Pro", `${monthly}/mês + ${lpgSetupLabel} de implantação`, "Implantação em pagamento único. Sem cobrança de acesso extra para os 3 usuários."],
+          [Users, "Para quem", "Plano para até 200 fornecedores, com acesso sem custo. 3 acessos inclusos.", null],
+          [Sparkles, "Investimento · MyTS Pro", `${monthly}/mês + ${lpgSetupLabel} de implantação`, "Implantação em pagamento único."],
         ] as const).map(([Icon, label, main, sub]) => (
           <div key={label} className="flex items-center gap-5 rounded-lg border border-border bg-card px-6 py-4 shadow-card">
             <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-accent/10 text-accent"><Icon size={24} /></span>
@@ -276,7 +270,7 @@ const S07 = () => (
     <div className="flex flex-1 flex-col justify-center gap-5">
       <div className="grid grid-cols-3 gap-5">
         <ScopeCard icon={Layers} title="Meus Fornecedores">
-          <p className="text-[18px] leading-[1.45] text-muted-foreground">Qualificação e monitoramento de <b className="text-foreground">até 100 fornecedores</b>, com histórico e documentos obsoletos preservados.</p>
+          <p className="text-[18px] leading-[1.45] text-muted-foreground">Qualificação e monitoramento de <b className="text-foreground">até {lpgProposal.supplierLimit} fornecedores</b>, com histórico e documentos obsoletos preservados.</p>
           <Check b="Acesso sem custo" d="para todos os fornecedores." />
         </ScopeCard>
         <ScopeCard icon={Workflow} title="Meus Processos">
@@ -291,7 +285,7 @@ const S07 = () => (
       <div className="grid grid-cols-[1fr_1.3fr] gap-5">
         <div className="flex items-center gap-5 rounded-lg bg-primary px-6 py-5">
           <Users size={30} className="shrink-0 text-accent-glow" />
-          <div><p className="text-[14px] font-bold uppercase text-accent-glow" style={{ letterSpacing: "0.14em" }}>Acessos</p><p className="mt-1 text-[19px] font-semibold text-primary-foreground">3 acessos da Qualidade LPG</p><p className="text-[15px] text-primary-foreground/70">Podem ser e-mails genéricos da área.</p></div>
+          <div><p className="text-[14px] font-bold uppercase text-accent-glow" style={{ letterSpacing: "0.14em" }}>Acessos</p><p className="mt-1 text-[19px] font-semibold text-primary-foreground">3 acessos inclusos</p></div>
         </div>
         <div className="flex items-center gap-5 rounded-lg border border-border bg-card px-6 py-5 shadow-card">
           <GraduationCap size={30} className="shrink-0 text-accent" />
@@ -324,7 +318,7 @@ const S08 = () => (
           <span className="flex w-fit items-center gap-2 rounded-full border border-accent/25 bg-accent/10 px-4 py-1.5 text-[14px] font-bold text-accent"><Layers size={15} />Categoria: todas<i className="ml-1 text-[11px]">▾</i></span>
         </div>
         <div className="p-6">
-          <div className="grid grid-cols-3 gap-3">{[["100", "fornecedores"], ["3", "acessos Qualidade"], ["12", "pendências ativas"]].map(([v, l], i) => <div key={l} className={`rounded-lg px-4 py-3 ${i === 1 ? "bg-accent/10" : "bg-secondary"}`}><strong className="block text-[30px] leading-none text-foreground">{v}</strong><span className="mt-2 block text-[14px] text-muted-foreground">{l}</span></div>)}</div>
+          <div className="grid grid-cols-3 gap-3">{[["Até 200", "limite do plano"], ["3", "acessos inclusos"], ["12", "pendências ilustrativas"]].map(([v, l], i) => <div key={l} className={`rounded-lg px-4 py-3 ${i === 1 ? "bg-accent/10" : "bg-secondary"}`}><strong className="block text-[30px] leading-none text-foreground">{v}</strong><span className="mt-2 block text-[14px] text-muted-foreground">{l}</span></div>)}</div>
           <div className="mt-4">
             {([["Nova Embalagem", "Embalagem", 70, "Em análise", "accent"], ["Ingredientes do Vale", "Ingrediente", 100, "Homologado", "success"], ["Logística Paulista", "Serviço", 55, "RNC aberta", "destructive"], ["Rótulos Brasil", "Embalagem", 100, "Homologado", "success"]] as const).map(([n, c, v, s, tone]) => (
               <div key={n} className="grid grid-cols-[1fr_120px_150px] items-center gap-3 border-b border-border py-3">
@@ -411,11 +405,11 @@ const S11 = () => (
       <div className="flex flex-col rounded-2xl border border-accent bg-card p-8 shadow-card">
         <div className="flex items-center gap-4"><span className="grid size-14 place-items-center rounded-xl bg-accent/10 text-accent"><Layers size={28} /></span><h3 className="font-display text-[36px] font-bold text-foreground">{lpgProposal.planName}</h3><Pill>Plano da proposta</Pill></div>
         <div className="mt-5 grid grid-cols-2 gap-x-8">
-          <Check b="Meus Fornecedores" d="Até 100 fornecedores, sem custo de acesso." />
+          <Check b="Meus Fornecedores" d="Plano para até 200 fornecedores, sem custo de acesso." />
           <Check b="Meus Processos" d="Homologação e RNC de fornecedores." />
           <Check b="Meus Documentos" d="Lista mestre, alvarás, licenças e compartilhamento seguro." />
           <Check b="Automações e alertas" d="Prazos, responsáveis, devolutivas e notificações." />
-          <Check b="3 acessos" d="Para a Qualidade LPG, sem cobrança extra." />
+          <Check b="3 acessos inclusos" />
         </div>
         <div className="mt-7 flex items-end justify-between border-t border-border pt-5">
           <div><p className="text-[14px] text-muted-foreground">Mensalidade</p><p className="font-display text-[48px] font-bold text-accent">{monthly}<span className="text-[18px] text-muted-foreground">/mês</span></p><p className="mt-1 text-[13px] text-muted-foreground">3 acessos inclusos · acesso adicional: R$ 80,00/mês</p></div>
@@ -423,9 +417,8 @@ const S11 = () => (
         </div>
       </div>
       <div className="space-y-4">
-        <div className="rounded-lg bg-primary p-7"><Pill dark>Para a LPG</Pill><p className="mt-5 font-display text-[34px] font-bold leading-[1.15] text-primary-foreground">100 fornecedores.<br />3 acessos.<br /><span className="text-accent-glow">Controle completo.</span></p><p className="mt-5 text-[17px] leading-[1.45] text-primary-foreground/75">Homologação, RNC e documentos internos em uma única operação.</p></div>
+        <div className="rounded-lg bg-primary p-7"><Pill dark>Para a LPG</Pill><p className="mt-5 font-display text-[34px] font-bold leading-[1.15] text-primary-foreground">Até 200 fornecedores no plano.<br />3 acessos inclusos.<br /><span className="text-accent-glow">Controle completo.</span></p><p className="mt-5 text-[17px] leading-[1.45] text-primary-foreground/75">Homologação, RNC e documentos internos em uma única operação.</p></div>
         <div className="rounded-lg border border-border bg-card p-5 shadow-card"><Pill>Implantação guiada</Pill><p className="mt-2 text-[16px] leading-[1.4] text-muted-foreground">Setup, treinamento da equipe, reaproveitamento do acervo e operação assistida.</p></div>
-        <div className="flex items-center gap-3 rounded-lg border border-accent/25 bg-accent/10 p-5"><Sparkles size={24} className="shrink-0 text-accent" /><p className="text-[16px] leading-[1.4] text-foreground"><b>Bônus:</b> {lpgProposal.bonus}.</p></div>
       </div>
     </div>
   </Slide>
@@ -445,7 +438,7 @@ const S12 = () => (
       <div className="relative w-full">
         <div aria-hidden className="absolute left-[120px] right-[120px] top-[40px] h-1 rounded-full bg-gradient-accent" />
         <div className="grid grid-cols-5 gap-5">
-        {([[Rocket, "Kickoff", "Objetivo, escopo, responsáveis e cadência."], [Layers, "Setup", "Padrão de homologação LPG, fluxo de RNC e base de até 100 fornecedores."], [GraduationCap, "Treinamento", "Qualidade aprende a analisar, aprovar, abrir e tratar RNC."], [Send, "Ativação", "Fornecedores convidados, orientados e enviando documentos."], [TrendingUp, "Operação assistida", "Ajustamos a jornada com base no uso real."]] as const).map(([Icon, t, d], i) => (
+        {([[Rocket, "Kickoff", "Objetivo, escopo, responsáveis e cadência."], [Layers, "Setup", "Padrão de homologação LPG, fluxo de RNC e configuração de Meus Fornecedores conforme o plano."], [GraduationCap, "Treinamento", "Qualidade aprende a analisar, aprovar, abrir e tratar RNC."], [Send, "Ativação", "Fornecedores convidados, orientados e enviando documentos."], [TrendingUp, "Operação assistida", "Ajustamos a jornada com base no uso real."]] as const).map(([Icon, t, d], i) => (
           <div key={t} className="flex flex-col items-center text-center">
             <span className={`relative grid size-[84px] place-items-center rounded-full ring-8 ring-primary ${i === 4 ? "bg-accent text-accent-foreground" : "bg-card text-accent"}`}><Icon size={34} /></span>
             <p className="mt-4 text-[14px] font-bold text-accent-glow" style={{ letterSpacing: "0.16em" }}>ETAPA {i + 1}</p>
@@ -462,7 +455,7 @@ const S12 = () => (
         </div>
         <div className="flex items-center gap-4 rounded-lg bg-accent/20 px-6 py-4">
           <Database size={24} className="shrink-0 text-accent-glow" />
-          <p className="text-[17px] leading-[1.4] text-primary-foreground/85"><b className="text-primary-foreground">Carga do acervo:</b> reutilizamos o que já está na antiga base 1.0 e nas planilhas atuais.</p>
+          <p className="text-[17px] leading-[1.4] text-primary-foreground/85"><b className="text-primary-foreground">Carga do acervo:</b> organizamos os documentos existentes e as planilhas atuais da LPG.</p>
         </div>
       </div>
     </div>
@@ -524,8 +517,8 @@ const S14 = () => (
 const PropostaLpg = () => {
   const print = usePrintMode();
   return (
-    <main className="flex min-h-screen flex-col items-center bg-primary" style={{ ...brandStyle, padding: print ? 0 : "32px 0", gap: print ? 0 : 32, overflowX: "hidden" }}>
-      <Helmet><title>Proposta LPG Foods · MyTS</title><meta name="description" content="Proposta comercial e técnica MyTS para a LPG Foods: até 100 fornecedores, homologação, RNC e gestão de documentos." /></Helmet>
+    <main className="flex min-h-screen flex-col items-center bg-primary" style={{ padding: print ? 0 : "32px 0", gap: print ? 0 : 32, overflowX: "hidden" }}>
+      <Helmet><title>Proposta LPG Foods · MyTS</title><meta name="description" content="Proposta comercial e técnica MyTS para a LPG Foods: plano para até 200 fornecedores, homologação, RNC e gestão de documentos." /></Helmet>
       <style>{`html,body,#root{margin:0;padding:0;background:hsl(var(--primary))}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:1600px 900px landscape;margin:0}@media print{.no-print{display:none!important}.slide-frame{border-radius:0!important;break-after:page;page-break-after:always}}`}</style>
       {!print && <Button onClick={() => window.open(`${window.location.pathname}?print`, "_blank")} className="no-print fixed right-6 top-6 z-50 h-12 rounded-full bg-accent px-6 text-accent-foreground shadow-cta"><Download />Baixar PDF</Button>}
       {[S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13, S14].map((C, i) => <C key={i} />)}
