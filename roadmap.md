@@ -43,3 +43,5 @@
 - [x] Criar proposta comercial LPG Foods em `/proposta-lpg`, no padrão Tia Sônia, com 100 fornecedores, 3 acessos, MyTS Pro a R$ 1.080, implantação de R$ 2.160, homologação, RNC, documentos e bônus de RNC/IQF; 14 páginas do PDF v1 revisadas, exportação pelo botão e 11 testes aprovados
 
 - [x] Revisar proposta LPG: cores padrão MyTS restauradas, 3 acessos simplificados, até 200 fornecedores como limite do plano e bônus removido; capa e implantação sem 1.0, 7 testes aprovados, 14 telas e PDF v2 conferidos sem cortes.
+
+- [x] Retirar referências restantes à MyTS 1.0 e Sankhya do diagnóstico LPG e do slide sobre a MyTS; tela e PDF v3 de 14 páginas conferidos, sem cortes no PDF.

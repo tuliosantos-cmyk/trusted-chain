@@ -210,7 +210,7 @@ const S05 = () => (
     <Title size={48}>A rotina voltou para a planilha. <span className="text-accent">O risco, não.</span></Title>
     <div className="grid flex-1 grid-cols-[1fr_560px] items-center gap-12">
       <div className="grid grid-cols-2 gap-4">
-        <Card icon={FileSpreadsheet} t="Voltou para a planilha" d="Depois da saída da 1.0, homologação e documentos voltaram para planilhas; o Sankhya não cobre esse controle." />
+        <Card icon={FileSpreadsheet} t="Controle em planilhas" d="Homologação e documentos estão em planilhas, com acompanhamento e cobranças manuais." />
         <Card icon={UserCheck} t="Controle dependia de alguém" d="Sem cobrança automática, fornecedores e documentos venceram." />
         <Card icon={ShieldCheck} t="Fiscalização e certificação" d="Em 2027, será preciso provar o controle com histórico — não reconstruí-lo na véspera." />
         <Card icon={BellRing} t="Fornecedor que não responde" d="Notificação genérica parece spam, e a resposta acaba voltando por e-mail." />
@@ -389,7 +389,7 @@ const S10 = () => (
       <div className="relative">
         <img src={labImg} alt="Especialista avaliando alimento em laboratório de qualidade" loading="eager" width={1280} height={960} className="h-[400px] w-full rounded-3xl object-cover" />
         <div className="absolute -bottom-12 -left-10 right-10 rounded-lg border-l-4 border-accent bg-card px-6 py-5 shadow-elegant">
-          <p className="font-display text-[20px] font-semibold leading-[1.35] text-foreground">“Já conhecemos a LPG: vocês operaram na 1.0. A 2.0 foi reconstruída a partir de feedbacks como os seus.”</p>
+          <p className="font-display text-[20px] font-semibold leading-[1.35] text-foreground">“Uma rotina de Qualidade conectada: fornecedores, processos e documentos em um só lugar.”</p>
           <p className="mt-2 text-[15px] text-muted-foreground"><b className="text-foreground">MyTS 2.0</b> · Uma nova experiência para a Qualidade LPG</p>
         </div>
       </div>
