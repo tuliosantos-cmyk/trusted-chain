@@ -26,6 +26,7 @@ import PropostaHomy from "./pages/PropostaHomy.tsx";
 import PropostaZelopack from "./pages/PropostaZelopack.tsx";
 import ApresentacaoTiaSonia from "./pages/ApresentacaoTiaSonia.tsx";
 import PropostaTiaSonia from "./pages/PropostaTiaSonia.tsx";
+import PropostaLpg from "./pages/PropostaLpg.tsx";
 import ApresentacaoInstitucional from "./pages/ApresentacaoInstitucional.tsx";
 import ApresentacaoInstitucionalPt from "./pages/ApresentacaoInstitucionalPt.tsx";
 import ApresentacaoImplantacaoMds from "./pages/ApresentacaoImplantacaoMds.tsx";
@@ -68,6 +69,7 @@ const App = () => (
             <Route path="/proposta-zelopack" element={<PropostaZelopack />} />
             <Route path="/apresentacao-tia-sonia" element={<ApresentacaoTiaSonia />} />
             <Route path="/proposta-tia-sonia" element={<PropostaTiaSonia />} />
+            <Route path="/proposta-lpg" element={<PropostaLpg />} />
             <Route path="/apresentacao-implantacao-ralston" element={<ApresentacaoImplantacaoRalston />} />
             <Route path="/apresentacao-institucional" element={<ApresentacaoInstitucional />} />
             <Route path="/apresentacao-institucional-pt" element={<ApresentacaoInstitucionalPt />} />

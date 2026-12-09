@@ -39,3 +39,5 @@
 - [x] Criar proposta comercial Tia Sônia em `/proposta-tia-sonia`, no padrão Homy, com MyTS Pro a R$ 2.040/mês e implantação de R$ 4.080, RNC e homologação como processos, 190 fornecedores, 4 usuários; 4 testes aprovados, botão de exportação e 14 páginas do PDF conferidos
 
 - [x] Corrigir proposta Tia Sônia para mensalidade base de R$ 1.080 + R$ 80 pelos 4 acessos (total R$ 1.160) e implantação de R$ 2.160; 4 testes aprovados e 14 páginas do PDF v2 conferidas
+
+- [x] Criar proposta comercial LPG Foods em `/proposta-lpg`, no padrão Tia Sônia, com 100 fornecedores, 3 acessos, MyTS Pro a R$ 1.080, implantação de R$ 2.160, homologação, RNC, documentos e bônus de RNC/IQF; 14 páginas do PDF v1 revisadas, exportação pelo botão e 11 testes aprovados
