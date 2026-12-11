@@ -21,3 +21,4 @@
 - Keep the Tia Sônia MyTS 2.0 sales deck at `/apresentacao-tia-sonia` as an independent 1600×900 deck; show speaker notes outside the slide canvas and exclude them from print so the PDF stays client-ready.
 - Keep the Tia Sônia commercial proposal at `/proposta-tia-sonia` as an independent 1600×900 deck following the Homy MyTS-branded pattern, with client scope and pricing in a separately tested data module.
 - Keep the LPG Foods commercial proposal at `/proposta-lpg` as an independent 1600×900 deck following the Tia Sônia pattern, with the standard MyTS proposal palette and client scope and pricing in a separately tested data module; represent supplier capacity separately from unknown client counts.
+- Keep the internal All Hands commercial deck at `/all-hands-comercial-2026` as an independent 1600×900 deck with reported figures in a separately tested data module; scope its reference-palette highlight colours to the page so existing decks keep their look.
