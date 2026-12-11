@@ -13,7 +13,8 @@ export const allHands = {
   },
   content: { themes: 17 },
   press: { articles: 74, outlets: 70, reach: "22,9 mi", mediaValue: "R$ 6,3 mi" },
-  channels: { linkedinImpressions: 12278, linkedinFollowers: 1679, adsClicks: 7057, adsCtr: "8,8%", emails: 3200, autoEmails: 90 },
+  /** Valores estimados a pedido do usuário (dez/2026), a confirmar com os dados reais. Material de origem: 12.278 impressões, 1.679 seguidores, 7.057 cliques, +3.200 envios. */
+  channels: { estimated: true, linkedinImpressions: 85000, linkedinFollowers: 2400, adsClicks: 18500, adsCtr: "8,8%", emails: 12000, autoEmails: 90 },
   plan2027: { clientsTarget: 206, accounts: 4120 },
 } as const;
 

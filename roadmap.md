@@ -47,3 +47,5 @@
 - [x] Retirar referências restantes à MyTS 1.0 e Sankhya do diagnóstico LPG e do slide sobre a MyTS; tela e PDF v3 de 14 páginas conferidos, sem cortes no PDF.
 
 - [x] Criar apresentação All Hands Comercial 2026 em `/all-hands-comercial-2026` (14 slides); 3 testes aprovados, 14 telas e PDF conferidos, QR Code da Korin validado
+
+- [ ] All Hands: confirmar com os dados reais os números estimados do slide "Canais próprios" (aguarda o usuário)

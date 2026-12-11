@@ -464,7 +464,7 @@ const Channel = ({ icon: Icon, name, value, children, mock }: { icon: LucideIcon
   <article className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-card">
     <div className="h-[210px] border-b border-border bg-secondary p-5">{mock}</div>
     <div className="flex flex-1 flex-col p-6">
-      <p className="flex items-center gap-2 text-[16px] font-bold uppercase text-accent" style={{ letterSpacing: "0.14em" }}><Icon size={19} />{name}</p>
+      <p className="flex items-center gap-2 text-[16px] font-bold uppercase text-accent" style={{ letterSpacing: "0.14em" }}><Icon size={19} />{name}{D.channels.estimated && <span className="ml-auto rounded-full bg-[#FDF4E2] px-3 py-1 text-[13px] normal-case text-[#774E23]" style={{ letterSpacing: 0 }}>Estimativa · a confirmar</span>}</p>
       <strong className="mt-3 font-display text-[96px] font-bold leading-none text-foreground">{value}</strong>
       <p className="mt-4 text-[23px] leading-[1.35] text-muted-foreground">{children}</p>
     </div>
